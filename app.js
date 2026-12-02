@@ -2,6 +2,7 @@ const form = document.querySelector('#enquiry');
 const project = document.querySelector('#project');
 const detailsField = document.querySelector('#details');
 const formStatus = document.querySelector('#form-status');
+const contactEmail = document.querySelector('#contact-email');
 
 const projectHints = {
   portrait: 'Include the plaque size, any wording and whether it’s a gift. Attach the original photo to the draft.',
@@ -38,8 +39,8 @@ form.addEventListener('submit', event => {
   const needed = form.elements.namedItem('needed').value;
   const delivery = form.elements.namedItem('delivery').value;
   const body = `Hi Lachlan,\n\nI'd like a quote for: ${job}\n\nJob details:\n${details}\n\nNeeded by: ${needed || 'Flexible — please advise'}\nPickup or postage: ${delivery}\n\nThanks,\n`;
-  formStatus.textContent = 'Your email app should open. Nothing has been sent yet. If no draft opens, email Bits-Back@outlook.com directly.';
-  window.location.href = `mailto:Bits-Back@outlook.com?subject=${encodeURIComponent(`Laser job enquiry — ${job}`)}&body=${encodeURIComponent(body)}`;
+  formStatus.textContent = `Your email app should open. Nothing has been sent yet. If no draft opens, email ${contactEmail.textContent.trim()} directly.`;
+  window.location.href = `${contactEmail.href}?subject=${encodeURIComponent(`Laser job enquiry — ${job}`)}&body=${encodeURIComponent(body)}`;
 });
 form.hidden = false;
 
